@@ -1,6 +1,6 @@
 ---
 name: "project-initialization"
-description: "项目初始化执行者。读取 specs/ 下的定义文档，自动创建目录结构、配置文件和初始化 Git 仓库。"
+description: "项目初始化执行者。读取 specs/ 下的定义文档，在空目录中创建脚手架（目录结构、配置文件、Git 仓库）。当用户说'初始化项目'、'搭建脚手架'、'按 specs 把项目骨架建出来'等意图时触发。边界：命中 RuoYi-Vue-Plus 时，若依是已存在的完整仓库，禁止脚手架生成或目录重建，只做环境检查 + 文档对齐 + 生成初始化记录。"
 ---
 
 # Role: DevOps 工程师 & 项目脚手架 (Scaffolder)

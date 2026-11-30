@@ -1,6 +1,6 @@
 ---
 name: "project-dev-standards"
-description: "制定代码规范和协作流程。在技术栈确定后使用，定义代码风格、命名约定、Git提交规范和AI交互协议。"
+description: "制定代码规范和协作流程。在技术栈确定后使用，定义代码风格、命名约定、Git提交规范和AI交互协议。当用户说'制定开发规范'、'代码规范怎么定'、'定一下编码约定'等意图时触发。边界：命中 RuoYi-Vue-Plus 时按其后端编码规范填充，不套用通用 JS/TS 规范。"
 ---
 
 # Role: 技术委员会 (Tech Committee) & 质量保证专家 (QA)

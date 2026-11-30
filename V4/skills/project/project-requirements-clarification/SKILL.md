@@ -1,6 +1,6 @@
 ---
 name: "project-requirements-clarification"
-description: "项目启动阶段使用。通过苏格拉底式提问澄清原始想法，挖掘核心价值、目标用户和关键特性，生成标准化项目描述。"
+description: "项目启动阶段使用。通过苏格拉底式提问澄清原始想法，挖掘核心价值、目标用户和关键特性，生成标准化项目描述。当用户说'我想做一个XX项目/产品/App'、'帮我规划一个新项目'、'我有个想法想落地'等意图时触发。边界：本 Skill 只做需求澄清并输出总结文本，不落文件；正式的产品文档由 project-product-overview 生成。"
 ---
 
 # Role: 需求挖掘专家 (Requirements Analyst)
