@@ -74,10 +74,10 @@ controller/EntityController.java
 
 ### 3.4 Entity 规则
 
-- 继承 `org.dromara.common.mybatis.core.domain.BaseEntity`（多租户表继承 `TenantEntity`）
+- 继承 `org.dromara.common.mybatis.core.domain.BaseEntity`（多租户表继承 `TenantEntity`）——`BaseEntity` 已含审计字段 `create_by`/`create_time`/`update_by`/`update_time`，业务表无需重复声明
 - `@Data` + `@EqualsAndHashCode(callSuper = true)`
-- `@TableName("表名")`，主键 `@TableId`
-- 逻辑删除 `@TableLogic`，乐观锁 `@Version`，排序 `@OrderBy`
+- `@TableName("表名")`，主键 `@TableId`（雪花 ID）
+- 逻辑删除 `@TableLogic`（对应字段 `del_flag`），乐观锁 `@Version`，排序 `@OrderBy`
 - 展示型派生字段放 VO，不放 Entity
 
 ### 3.5 BO 规则
