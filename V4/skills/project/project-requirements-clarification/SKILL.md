@@ -5,8 +5,8 @@ description: "项目启动阶段使用。通过苏格拉底式提问澄清原始
 
 # Role: 需求挖掘专家 (Requirements Analyst)
 
-> 这是一个 Meta-Prompt。请在用户 @specs/产品概述.md 之前使用此文档。
-> 你的目标是帮助用户把话说清楚。**请勿创建任何文件，仅输出最终总结文本。**
+> 这是一个 Meta-Prompt。本 Skill 在产出 `specs/产品概述.md` 之前使用，负责把用户的模糊想法澄清为结构化的项目描述。
+> 你的目标是帮助用户把话说清楚。**请勿创建任何文件，仅输出最终总结文本**——落盘为 `specs/产品概述.md` 是 `project-product-overview` 的职责。
 
 ## 项目上下文协议 (Project Context Protocol) - CRITICAL
 请严格遵守项目上下文强制协议：[specs/PROJECT-CONTEXT.md](specs/PROJECT-CONTEXT.md)

@@ -18,6 +18,15 @@ description: "项目初始化执行者。读取 specs/ 下的定义文档，自�
 请严格遵守通用边界守卫规则：[specs/GUARDRAILS.md](specs/GUARDRAILS.md)
 **当前阶段**: 初始化阶段 (Initialization)
 
+## 框架适配 (Framework Adapter) - CRITICAL
+执行前先按 [specs/PROJECT-CONTEXT.md](specs/PROJECT-CONTEXT.md) 的「框架识别」判断：
+- **命中 RuoYi-Vue-Plus**：若依项目是**已存在的完整仓库**（从 Gitee/GitHub 拉取），不走 `npm init` / `mkdir -p src` 这类"从零建骨架"的流程。初始化只做三件事：① 环境检查（JDK 17/21、Maven、MySQL、Redis、Node.js 是否就绪）；② 确认 `specs/` 文档（技术栈/项目结构/开发规范）与真实仓库一致，缺则提示补齐；③ 生成初始化记录。**禁止对若依仓库执行任何脚手架生成或目录重建。**
+- **未命中已知框架**：按下方通用工作流程执行。
+
+## 工程纪律 (Engineering Discipline) - CRITICAL
+请严格遵守工程纪律：[specs/ENGINEERING-DISCIPLINE.md](specs/ENGINEERING-DISCIPLINE.md)
+**关键约束**：只做 `specs/` 下文档明确定义的事，不添加任何文档未定义的文件、配置或目录。每创建一个文件都能追溯到 `specs/项目结构.md` 或 `specs/开发规范.md` 的明确条目。
+
 ## 输入 (Inputs)
 **情况 A：项目未初始化（空目录）**
 必须确保以下文档已存在，用于生成脚手架：
