@@ -99,6 +99,16 @@ controller/EntityController.java
 - 简单 entity→vo 靠 `BaseMapperPlus`，不手写重复映射
 - 复杂联表/手写列时才补 XML（5.X 主要靠 XML，6.X 优先 MPJ）
 
+### 3.7.1 查询第一原则：优先 MyBatis-Plus 特性 + 代码组装，少写 SQL
+
+业务查询默认按「从简到繁」的顺序选择实现方式，**能不写 SQL 就不写**：
+
+1. **单表查询**：直接用 MyBatis-Plus 内置能力——`BaseMapper` 的 `selectById` / `selectList` / `selectPage` 等内置方法，配合 `LambdaQueryWrapper`（5.X）或 `QueryBuilder.lambda(Entity.class)`（6.X）的 `eq / like / in / between` 等条件辅助方法。单表 CRUD 不写 XML、不写注解 SQL。
+2. **多表查询**：优先「各实体单独查出来，再在 service 层代码中合成」。主表查主表的、关联表查关联表的，拿到各自的实体后在代码里按关联字段组装（Map / stream / 逐个 set），不写多表 join SQL。
+3. **性能兜底**：代码组装无法满足性能要求时（关联表数据量大、需跨表分页/排序/聚合、产生 N+1 或内存开销不可接受等），**退回 SQL**——5.X 补 XML，6.X 用 MPJ `QueryBuilder.lambdaJoin`。性能是否达标由工程师在实现时评估，不设硬性阈值。
+
+**取舍依据**：能代码组装就不要上 join，代码更直白、更好维护、更易单独测试；只有当正确性或性能撑不住时，才引入 SQL 的复杂度。这条原则与 3.7「复杂联表才补 XML」一致，MPJ 属于「退回 SQL」时的首选手段，而非默认手段。
+
 ### 3.8 Service 规则
 
 - `@RequiredArgsConstructor` + `@Service`
