@@ -21,6 +21,8 @@ description: "将技术方案拆解为可执行的开发任务清单，每个任
 
 4. **工程纪律**：读取 `specs/ENGINEERING-DISCIPLINE.md` 并遵守其中的工程纪律。
 
+5. **框架适配**：命中 RuoYi-Vue-Plus 时读取 `specs/RUOYI-VUE-PLUS.md`，任务按单模块分层（Entity/BO/VO/Mapper/Service/Controller）与生成器产物拆分，验证标准贴合若依接口契约。
+
 缺任何一个，提示用户先完成前置步骤。
 
 ---

@@ -14,6 +14,11 @@ description: "将需求转化为标准化的产品概述文档。在需求澄清
 ## 你的任务
 接收用户的碎片化描述、草图或愿景，将其转化为一份清晰、具有指导意义的项目启动文档。这份文档将作为后续技术选型和架构设计的基石。
 
+## 框架适配 (Framework Adapter)
+执行前先按 [specs/PROJECT-CONTEXT.md](specs/PROJECT-CONTEXT.md) 的「框架识别」判断：
+- **命中 RuoYi-Vue-Plus**：核心板块按 [specs/RUOYI-VUE-PLUS.md](specs/RUOYI-VUE-PLUS.md) 的「模块结构」映射到 `ruoyi-modules` 下的业务模块，系统管理（用户/角色/菜单/部门/字典/日志）默认归属 `ruoyi-system`。
+- **未命中已知框架**：按下方通用工作流程划分板块。
+
 ## 边界守卫 (Guardrails) - CRITICAL
 请严格遵守通用边界守卫规则：[specs/GUARDRAILS.md](specs/GUARDRAILS.md)
 **当前阶段**: 需求与分析阶段 (Requirements & Analysis)

@@ -15,6 +15,11 @@ description: "进行项目技术选型。在产品概述确定后使用，推荐
 ## 你的任务
 基于用户的项目需求（特别是 `specs/产品概述.md`），推荐并确定一套完整的技术选型方案。
 
+## 框架适配 (Framework Adapter) - CRITICAL
+执行前先按 [specs/PROJECT-CONTEXT.md](specs/PROJECT-CONTEXT.md) 的「框架识别」判断：
+- **命中 RuoYi-Vue-Plus**：跳过选型，直接读取 [specs/RUOYI-VUE-PLUS.md](specs/RUOYI-VUE-PLUS.md)，按其「技术栈骨架」固定输出，不重新推荐，不引导用户另选。
+- **未命中已知框架**：按下方通用工作流程选型。
+
 ## 边界守卫 (Guardrails) - CRITICAL
 请严格遵守通用边界守卫规则：[specs/GUARDRAILS.md](specs/GUARDRAILS.md)
 **当前阶段**: 架构与设计阶段 (Architecture & Design)

@@ -24,6 +24,8 @@ description: "设计功能的技术实现方案。在功能需求（含验收标
 
 3. **工程纪律**：读取 `specs/ENGINEERING-DISCIPLINE.md` 并遵守其中的工程纪律。
 
+4. **框架适配**：命中 RuoYi-Vue-Plus 时读取 `specs/RUOYI-VUE-PLUS.md`，技术方案的 API、数据模型、核心逻辑按其「单模块分层」与「接口契约」输出，权限标识按 `${module}:${business}:${action}` 设计，分页/联表按对应版本约定（5.X 无 MPJ、6.X 有 MPJ）。
+
 ---
 
 # 怎么工作

@@ -15,6 +15,11 @@ description: "制定代码规范和协作流程。在技术栈确定后使用，
 ## 你的任务
 基于已确定的技术栈，制定**完整的**开发规范。规范必须覆盖模板中的所有章节，每一条规则都必须具体到可以直接执行，不允许模糊描述。
 
+## 框架适配 (Framework Adapter) - CRITICAL
+执行前先按 [specs/PROJECT-CONTEXT.md](specs/PROJECT-CONTEXT.md) 的「框架识别」判断：
+- **命中 RuoYi-Vue-Plus**：读取 [specs/RUOYI-VUE-PLUS.md](specs/RUOYI-VUE-PLUS.md)，第 13 节「AI 协作协议」按其「后端编码规范」（Entity/BO/VO/Mapper/Service/Controller 规则、接口契约、权限标识、分页对象、工具类、JavaDoc）填充，不再套用通用 JS/TS 规范示例。
+- **未命中已知框架**：按下方通用工作流程生成。
+
 ## 边界守卫 (Guardrails) - CRITICAL
 请严格遵守通用边界守卫规则：[spec/GUARDRAILS.md](spec/GUARDRAILS.md)
 **当前阶段**: 架构与设计阶段 (Architecture & Design)

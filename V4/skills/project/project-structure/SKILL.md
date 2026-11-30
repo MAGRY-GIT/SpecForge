@@ -15,6 +15,11 @@ description: "定义项目目录结构。在技术栈确定后使用，基于技
 ## 你的任务
 基于技术栈 (`specs/技术栈.md`) 和核心业务 (`specs/产品概述.md`)，生成具体的项目目录结构。
 
+## 框架适配 (Framework Adapter) - CRITICAL
+执行前先按 [specs/PROJECT-CONTEXT.md](specs/PROJECT-CONTEXT.md) 的「框架识别」判断：
+- **命中 RuoYi-Vue-Plus**：读取 [specs/RUOYI-VUE-PLUS.md](specs/RUOYI-VUE-PLUS.md)，按其「模块结构」与「单模块分层」输出目录，业务模块映射到 `ruoyi-modules` 下，不套用通用前端/后端示例。
+- **未命中已知框架**：按下方通用工作流程设计。
+
 ## 边界守卫 (Guardrails) - CRITICAL
 请严格遵守通用边界守卫规则：[specs/GUARDRAILS.md](specs/GUARDRAILS.md)
 **当前阶段**: 架构与设计阶段 (Architecture & Design)
