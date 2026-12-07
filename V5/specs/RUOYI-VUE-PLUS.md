@@ -156,7 +156,80 @@ controller/EntityController.java
 
 ---
 
-## 四、5.X 专有约定
+## 四、高频能力速查
+
+> 若依业务开发中高频用到的框架能力，按「什么时候用 → 怎么用」速查。用法细节以目标项目真实代码为准。
+
+### 4.1 数据权限（行级数据隔离）
+
+**什么时候用**：不同角色/用户只能看到自己权限范围内的数据（本部门、仅本人、自定义等），需要按部门、创建人过滤查询结果。
+
+**怎么用**：
+- 在 Mapper 方法上标注 `@DataPermission` + `@DataColumn`（包 `org.dromara.common.mybatis.annotation`）：
+  ```java
+  @DataPermission({
+      @DataColumn(key = "deptName", value = "dept_id"),
+      @DataColumn(key = "userName", value = "create_by")
+  })
+  Page<OrderVo> selectPageOrderList(Page<Order> page, Wrapper<Order> wrapper);
+  ```
+- `key` = SQL 里的占位符，`value` = 实际列名（联表查询带别名，如 `d.dept_id`）。
+- `permission` 属性：拥有指定权限则不过滤。
+- 数据范围类型（`DataScopeType`）：全部数据 / 本部门 / 本部门及以下 / 仅本人 / 自定义，在角色管理里配置。
+
+**注意**：列名要与实际 SQL 别名一致（对应 3.10）。
+
+### 4.2 字典翻译（展示名替换 ID）
+
+**什么时候用**：VO 里要展示字典值、用户昵称、部门名等「存储的是 ID、展示的是名称」的冗余字段。
+
+**怎么用**：
+- VO 字段加 `@Translation`（包 `org.dromara.common.translation.annotation`）：
+  ```java
+  // 用户 ID → 昵称
+  @Translation(type = TransConstant.USER_ID_TO_NAME, mapper = "createBy")
+  private String createByName;
+
+  // 字典类型 → 标签
+  @Translation(type = TransConstant.DICT_TYPE_TO_LABEL, other = "sys_user_status")
+  private String statusLabel;
+  ```
+- `type` = 翻译类型（用户、字典、部门等，`TransConstant` 常量）；`mapper` = 实际存储字段名；`other` = 额外条件（如字典类型）。
+- **优先复用既有翻译实现，不要手写循环查询**——`@Translation` 会自动批量翻译，避免 N+1。
+
+### 4.3 导入导出（Excel）
+
+**什么时候用**：列表数据的 Excel 导出、批量导入（带逐行校验）。
+
+**怎么用**：
+- 导出：VO 字段加 `@ExcelProperty`（EasyExcel 注解），controller 用 `POST /export`。
+- 导入：定义导入监听器（如 `SysUserImportListener`），逐行校验 + 错误回执；新增导出字段时同步维护监听器的行级校验。
+- 组件：5.X 用 fastexcel（`common-excel`），6.X 用 fesod。
+
+### 4.4 缓存（Redis）
+
+**什么时候用**：热点数据、字典数据、需要失效管理的查询结果。
+
+**怎么用**：
+- 基于 Spring-Cache 扩展注解（如 `@Cacheable` / `@CacheEvict`），Redis 6+ / Redisson。
+- **改写入必查缓存失效**——更新数据的接口要同步清缓存，否则读到脏数据。
+- 工具类 `RedisUtils` 用于手动的缓存读写。
+
+### 4.5 数据脱敏
+
+**什么时候用**：返回给前端的敏感字段（手机号、身份证、银行卡）需要脱敏展示。
+
+**怎么用**：字段加脱敏注解（`@Sensitive` 或对应脱敏注解，包 `org.dromara.common.sensitive.annotation`），配置脱敏规则（如手机号中间四位打星）。
+
+### 4.6 多数据源
+
+**什么时候用**：业务需要访问多个数据库（主库 + 报表库、读写分离等）。
+
+**怎么用**：基于 dynamic-datasource，在 Mapper/Service 方法上标注 `@DS("数据源名")` 切换数据源。
+
+---
+
+## 五、5.X 专有约定
 
 - **分页返回**：`TableDataInfo<T>`，`TableDataInfo.build(pageResult)`
 - **查询写法**：`Wrappers.lambdaQuery()` + `LambdaQueryWrapper`，条件 `lqw.eq / like / between`
@@ -165,7 +238,7 @@ controller/EntityController.java
 - **代码生成器**：`ruoyi-generator`，velocity 模板产物为标准单表 CRUD 骨架
 - **环境**：JDK 17 / Spring Boot 3.5.x
 
-## 五、6.X 专有约定
+## 六、6.X 专有约定
 
 - **分页返回**：`PageResult<T>`，`PageResult.build(records, total)`
 - **查询写法**：优先 `QueryBuilder.lambda(Entity.class)`，条件辅助方法 `eqIfText` / `likeIfText` / `eqIfPresent` / `inIfNotEmpty` / `betweenParams`
