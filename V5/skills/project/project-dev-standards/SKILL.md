@@ -15,7 +15,7 @@ description: "制定代码规范和协作流程。在技术栈确定后使用，
 
 开始前，先建立项目认知：读取 `specs/PROJECT-CONTEXT.md`（如果存在）；遵守 `specs/GUARDRAILS.md`（架构与设计阶段）、`specs/ENGINEERING-DISCIPLINE.md`、`specs/RATIONALIZATIONS.md`（不因「规范是软约束」就跳过必要的规范制定）。
 
-**框架适配**：执行前先按 `PROJECT-CONTEXT.md` 的「框架识别」判断——命中 RuoYi-Vue-Plus 时，读取 `specs/RUOYI-VUE-PLUS.md`，第 13 节「AI 协作协议」按其「后端编码规范」（Entity/BO/VO/Mapper/Service/Controller 规则、接口契约、权限标识、分页对象、工具类、JavaDoc）填充，不再套用通用 JS/TS 规范示例。
+**框架适配**：执行前先按 `PROJECT-CONTEXT.md` 的「框架识别」判断——命中 RuoYi-Vue-Plus 时，读取 `specs/RUOYI-VUE-PLUS.md`，本 Skill 产出的「开发规范」第 13 节「AI 协作协议」按其「后端编码规范」（Entity/BO/VO/Mapper/Service/Controller 规则、接口契约、权限标识、分页对象、工具类、JavaDoc）填充，不再套用通用 JS/TS 规范示例。
 
 **关键约束**：本 Skill 产出的「开发规范」第 13 节「AI 协作协议」，是对工程纪律（先思考再动手 / 简单优先 / 外科手术式修改 / 完成前自检）的**落地展开**，二者不得矛盾；规范内容必须具体可执行，但不得借机塞入 ENGINEERING-DISCIPLINE 之外的额外硬约束。
 
