@@ -31,6 +31,15 @@ V5 新增 `specs/RATIONALIZATIONS.md`，列一份全局的「偷懒借口 → �
 
 吸收 anthropics 官方规范 + agent-skills 的四标准，沉淀一份 `SKILL-STANDARD.md`，作为 SpecForge 新增/修改 Skill 的自查清单（Specific / Verifiable / Minimal / 单一职责 + name/description 规范 + 拆分粒度）。
 
+### 4. 补齐 REVIEW 质量门（code-review + code-simplify）
+
+SpecForge 此前流程走到「编码实现」就结束了，缺了「代码写完后回头检查」这道门。V5 补齐了它，新增两个通用级 Skill（与 bugfix-workflow 平级）：
+
+- **code-review**：评审者角色，按「正确性 / 安全 / 性能 / 边界 / 一致性 / 可维护性」六维度回看刚交付的代码，产出分级意见（Critical / Important / Minor）。**默认不改代码，只出意见**。
+- **code-simplify**：简化者角色，在不改行为的前提下让啰嗦的代码更简单。**必须先锁定行为（有测试或补测试）才动手**，每次只简化一处、逐步验证。
+
+两者共同把 SpecForge 从「想清楚 + 写对」升级为「想清楚 + 写对 + 复查」的完整闭环。feature-implementation 在阶段完成后会提示用户可走这两道门。
+
 ---
 
 ## 一、V4 已有的能力（V5 继承）
