@@ -33,7 +33,7 @@
 | 代码生成器模块 | `ruoyi-generator`（velocity 模板） | `ruoyi-gen`（FreeMarker 模板 `fm/*.ftl`） |
 | Service 注入 Mapper 字段名 | `baseMapper` | 业务短名（如 `sysRoleMapper`） |
 | Excel 组件 | fastexcel（`common-excel`） | fesod |
-| 官方 AI 编码规范 | 无 | 有（`.codex/skills/ruoyi-plus-ai-coding`） |
+| 官方 AI 编码规范 | 无 | 有（`.codex/skills/frontend-crud-coding` + `.claude/agents/`） |
 | 业务模块 | demo / generator / job / system / workflow | demo / gen / job / system / workflow / ai |
 
 ---
@@ -246,4 +246,86 @@ controller/EntityController.java
 - **Service 注入**：Mapper 字段名为业务短名（`SysRoleMapper` → `sysRoleMapper`）
 - **代码生成器**：`ruoyi-gen`，FreeMarker 模板 `fm/java/*.ftl`、`fm/xml/*.ftl`
 - **环境**：JDK 21 / Spring Boot 4.1.x
-- **对齐官方规范**：`.codex/skills/ruoyi-plus-ai-coding`（references/backend.md、frontend.md、examples.md），冲突时以仓库真实代码为准
+- **对齐官方规范**：项目内 `.codex/skills/frontend-crud-coding/`（含 references/frontend.md、references/examples.md）与 `.claude/agents/`（frontend-api-types / frontend-crud-coding / frontend-crud-page / frontend-page-enhancement），冲突时以仓库真实代码为准。详见下方「七、前端（plus-ui）适配」
+
+---
+
+## 七、前端（plus-ui）适配
+
+> 若依前端是 **plus-ui**（Vue 3 + TypeScript + Element Plus + Vite + Pinia + UnoCSS）。后端 Profile 只覆盖到接口契约，前端页面开发按本节约定执行。
+> 官方规范已在项目内落地：`.codex/skills/frontend-crud-coding/`（references/frontend.md、references/examples.md）和 `.claude/agents/`。本节是官方规范的精炼速查，**细节冲突时以项目内官方规范 + 真实代码为准**。
+
+### 7.1 技术栈与工具链
+
+- Vue 3 + TypeScript + Element Plus + Vite + Pinia + UnoCSS + Sass
+- 包管理用 **pnpm**；**没有 `.prettierrc`**，格式化用 `pnpm run fmt`（`oxfmt`），lint 用 `pnpm lint`（`oxlint`）——**不是 eslint/prettier**
+- `.editorconfig`：UTF-8、LF、2 空格缩进
+
+### 7.2 目录结构（前后端映射）
+
+```
+src/api/<module>/<business>/index.ts   # API 定义
+src/api/<module>/<business>/types.ts   # 类型定义（Query/Form/VO/InfoVO）
+src/views/<module>/<business>/index.vue # 页面
+```
+
+后端路由 `/system/user/*` 对应前端 `src/api/system/user/*` + `src/views/system/user/*`，其余模块同理（monitor / workflow / demo / gen 等）。
+
+### 7.3 API 层规则
+
+- 请求统一走 `@/utils/request`，下载用 `requestDownload`（`import { download as requestDownload } from '@/utils/request'`）
+- 返回类型：`AxiosPromise` 从 `@/utils/api-types` 引入（**不要从 `axios` 引入**），`PageResult` 从 `@/api/types` 引入
+- 列表分页接口返回 `AxiosPromise<PageResult<XxxVO>>`；**树表列表返回 `AxiosPromise<XxxVO[]>`（数组，不是 PageResult）**
+- 标准函数命名：`listXxx`→GET /list、`getXxx`→GET /{id}、`addXxx`→POST、`updateXxx`→PUT、`delXxx`→DELETE /{ids}、`changeXxxStatus`→PUT /changeStatus
+- query string 用 `params`，请求体用 `data`
+
+### 7.4 类型（types.ts）规则
+
+- 标准类型：`VO`、`Form`、`Query`，必要时补 `InfoVO`、`TreeVO` 等
+- `Form` 继承 `BaseEntity`；非树表 `Query` 继承 `PageQuery`；**树表 `Query` 不继承 `PageQuery`**
+- ID 用 `string | number`；Java 数值→`number`、Boolean→`boolean`、日期/文本→`string`
+- 日期范围查询保留 `params?: any`（前端 `addDateRange` 依赖它）
+- 能明确类型就不用 `any`；组件库/字典/历史接口实在无法收窄才保留
+
+### 7.5 页面结构（hooks 化的页面壳）
+
+页面优先 `<script setup name="Xxx" lang="ts">`，标准列表页结构：
+
+- 搜索卡片 `search-panel`、表格卡片 `table-panel`、工具栏 `toolbar-shell`、表格 `data-table`、`right-toolbar`、`pagination`、编辑弹窗 `el-dialog`
+- 根节点 class：`p-2 app-container <module>-<business>-page`（如 `system-client-page`）
+
+**高频 hooks（真实项目已全面 hooks 化，不要写回裸模板）**：
+- `useLoading` / `withLoading` — 列表 loading
+- `useSearchToggle` — 搜索区显隐
+- `useSearchReset` — 查询重置（传 `pageNumKey: 'pageNum'`）
+- `useTableSelection` — 多选（返回 `ids`/`single`/`multiple`）
+- `useFormDialog` — 表单弹窗（返回 `dialog`/`openDialog`/`showDialog` 等）
+- `useDateRangeQuery()` — 日期范围（带参数名时 `useDateRangeQuery('CreateTime')`）
+- `handleTree` / `useTreeTableExpand` — 树表
+
+### 7.6 高频工具与指令
+
+- 字典：`useDict`（`const { sys_normal_disable } = toRefs<any>(useDict('sys_normal_disable'))`）
+- 权限：默认 `v-hasPermi`；`el-dropdown-item` 延迟加载导致指令失效时用 `v-if="checkPermi([...])"`
+- 消息：`modal`（`@/plugins/modal`，`modal.msgSuccess`/`modal.confirm`）
+- 导出：`requestDownload('<module>/<business>/export', { ...queryParams.value }, '<name>_<time>.xlsx')`
+- 公共组件：`right-toolbar`、`pagination`、`DictTag`、`ImageUpload`、`FileUpload`、`Editor`、`TreePanel`
+
+### 7.7 树表（特殊场景）
+
+- 列表接口返回数组，页面 `handleTree<T>(res.data, 'id', 'parentId')` 组树
+- `row-key` + `:tree-props="{ children: 'children', hasChildren: 'hasChildren' }"`
+- 上级节点用 `el-tree-select`，新增子节点从当前行回填 `parentId`
+
+### 7.8 前端代码生成模板（gen）
+
+- 项目内 `gen/` 目录有 4 个 FreeMarker 模板：`index.vue.ftl`、`index-tree.vue.ftl`、`api.ts.ftl`、`types.ts.ftl`
+- 新增标准 CRUD 先对照 gen 模板确认骨架，再落成当前项目的 hooks 版页面壳——**gen 模板是骨架不是最终答案**
+- 基线仓库 `gitee.com/JavaLionLi/plus-ui` 分支 `6.X-Vue`，远端引用必须标仓库+分支+路径
+
+### 7.9 前端验证命令
+
+- 改 TS/Vue/API/types：`pnpm exec vue-tsc --noEmit`
+- 改页面模板/import/权限：再 `pnpm lint`
+- 改公共 hooks/组件/构建：再 `pnpm build`
+- 验证因环境/依赖失败时，说明失败命令和原因
