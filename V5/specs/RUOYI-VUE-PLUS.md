@@ -33,7 +33,7 @@
 | 代码生成器模块 | `ruoyi-generator`（velocity 模板） | `ruoyi-gen`（FreeMarker 模板 `fm/*.ftl`） |
 | Service 注入 Mapper 字段名 | `baseMapper` | 业务短名（如 `sysRoleMapper`） |
 | Excel 组件 | fastexcel（`common-excel`） | fesod |
-| 官方 AI 编码规范 | 无 | 有（`.codex/skills/frontend-crud-coding` + `.claude/agents/`） |
+| 官方 AI 编码规范 | 无 | 有（后端 `.codex/skills/ruoyi-plus-ai-coding` + `.claude/agents/` + `AGENTS.md`） |
 | 业务模块 | demo / generator / job / system / workflow | demo / gen / job / system / workflow / ai |
 
 ---
@@ -235,8 +235,9 @@ controller/EntityController.java
 - **查询写法**：`Wrappers.lambdaQuery()` + `LambdaQueryWrapper`，条件 `lqw.eq / like / between`
 - **联表**：无 MPJ，复杂查询手写 XML 或子查询
 - **Service 注入**：Mapper 字段名为 `baseMapper`
-- **代码生成器**：`ruoyi-generator`，velocity 模板产物为标准单表 CRUD 骨架
-- **环境**：JDK 17 / Spring Boot 3.5.x
+- **代码生成器**：`ruoyi-generator`，velocity 模板（`vm/*.vm`）产物为标准单表 CRUD 骨架
+- **环境**：JDK 17 / Spring Boot 3.5.x / MyBatis-Plus 3.5.x
+- **无官方 AI 规范**：5.X 分支没有 `.codex` / `.claude` / `AGENTS.md`，编码约定需自行对照仓库真实代码
 
 ## 六、6.X 专有约定
 
@@ -246,7 +247,21 @@ controller/EntityController.java
 - **Service 注入**：Mapper 字段名为业务短名（`SysRoleMapper` → `sysRoleMapper`）
 - **代码生成器**：`ruoyi-gen`，FreeMarker 模板 `fm/java/*.ftl`、`fm/xml/*.ftl`
 - **环境**：JDK 21 / Spring Boot 4.1.x
-- **对齐官方规范**：项目内 `.codex/skills/frontend-crud-coding/`（含 references/frontend.md、references/examples.md）与 `.claude/agents/`（frontend-api-types / frontend-crud-coding / frontend-crud-page / frontend-page-enhancement），冲突时以仓库真实代码为准。详见下方「七、前端（plus-ui）适配」
+- **对齐官方规范**：后端主仓库 `.codex/skills/ruoyi-plus-ai-coding/`（含 references/backend.md、references/frontend.md、references/examples.md）+ `.claude/agents/`（backend-common-infrastructure / backend-crud / backend-engineering / backend-javadoc / backend-module-enhancement / backend-query-permission）+ `AGENTS.md`，冲突时以仓库真实代码为准。前端 plus-ui 的官方规范见「七、前端（plus-ui）适配」
+
+### 6.1 后端官方规范关键补充（V5 提炼，细节以官方 backend.md 为准）
+
+对照 6.X 官方 `.codex/skills/ruoyi-plus-ai-coding/references/backend.md`，补几个高频但容易写错的点：
+
+**查询构造器三入口**：单表 `QueryBuilder.lambda(Entity.class)`、联表 `QueryBuilder.lambdaJoin("u", Entity.class)`、`BaseMapperPlus#lambda()`；链式 wrapper 沿用 `LambdaCrudChainWrapper` / `LambdaQueryBuilder` / `LambdaQueryCondition` 的 `IfPresent` / `IfText` / `IfNotEmpty` 风格。
+
+**翻译的批量机制**：翻译实现类实现 `TranslationInterface<T>` + `@TranslationType(type=...)`，**批量翻译必须实现 `translationBatch`**（避免退化成逐条查询 N+1）；逗号分隔 ID 复用 `collectLongIds` / `parseLongIds` / `joinMappedValues`；JSON 响应增强沿用 `JsonFieldProcessor` 的 `collect` / `prepare` / `process` 三阶段。
+
+**缓存失效的模块级约定**：新增写操作要同步考虑缓存失效；字典模块要**同时维护 `CacheNames.SYS_DICT` 和 `CacheNames.SYS_DICT_TYPE`**（不只是改数据库）。
+
+**ruoyi-ai 模块**：6.X 新增 `ruoyi-ai` 业务模块（5.X 无），涉及 AI 能力时参考该模块。
+
+**已有能力检索**：新增工具类/辅助方法前，必须先检索同模块、`ruoyi-common` 和已有依赖里的同类能力，满足语义就直接复用，不加无业务语义的包装。
 
 ---
 
