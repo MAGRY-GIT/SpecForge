@@ -281,7 +281,7 @@ controller/EntityController.java
 - 判断是否在当前用户的数据权限范围内，越界抛 `ServiceException`
 - 例如「部门领导只能审批本部门请假单」——approve 前先查 leave.dept_id 是否属于当前用户管辖部门，否则拦截
 
-**注意**：这是状态机/审批类业务的高频越权点，code-review 时要重点检查写操作是否漏了目标归属校验。
+**注意**：这是状态机/审批类业务的高频越权点，common-code-review 时要重点检查写操作是否漏了目标归属校验。
 
 ### 4.9 报表 / 只读聚合接口
 

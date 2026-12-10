@@ -31,18 +31,18 @@ V5 新增 `specs/RATIONALIZATIONS.md`，列一份全局的「偷懒借口 → �
 
 吸收 anthropics 官方规范 + agent-skills 的四标准，沉淀一份 `SKILL-STANDARD.md`，作为 SpecForge 新增/修改 Skill 的自查清单（Specific / Verifiable / Minimal / 单一职责 + name/description 规范 + 拆分粒度）。
 
-### 4. 补齐 REVIEW 质量门（code-review + code-simplify）
+### 4. 补齐 REVIEW 质量门（common-code-review + common-code-simplify）
 
-SpecForge 此前流程走到「编码实现」就结束了，缺了「代码写完后回头检查」这道门。V5 补齐了它，新增两个通用级 Skill（与 bugfix-workflow 平级）：
+SpecForge 此前流程走到「编码实现」就结束了，缺了「代码写完后回头检查」这道门。V5 补齐了它，新增两个通用级 Skill（与 common-bugfix-workflow 平级）：
 
-- **code-review**：评审者角色，按「正确性 / 安全 / 性能 / 边界 / 一致性 / 可维护性」六维度回看刚交付的代码，产出分级意见（Critical / Important / Minor）。**默认不改代码，只出意见**。
-- **code-simplify**：简化者角色，在不改行为的前提下让啰嗦的代码更简单。**必须先锁定行为（有测试或补测试）才动手**，每次只简化一处、逐步验证。
+- **common-code-review**：评审者角色，按「正确性 / 安全 / 性能 / 边界 / 一致性 / 可维护性」六维度回看刚交付的代码，产出分级意见（Critical / Important / Minor）。**默认不改代码，只出意见**。
+- **common-code-simplify**：简化者角色，在不改行为的前提下让啰嗦的代码更简单。**必须先锁定行为（有测试或补测试）才动手**，每次只简化一处、逐步验证。
 
 两者共同把 SpecForge 从「想清楚 + 写对」升级为「想清楚 + 写对 + 复查」的完整闭环。feature-implementation 在阶段完成后会提示用户可走这两道门。
 
 ### 5. 统一 15 个 Skill 为「角色设定」风格
 
-V4 时代，项目级 Skill 还停留在 V2 的「操作手册」风格（`Role:` + `你的任务` + `交互准则`），功能级已是 V3 的「角色设定」风格（`# 你是谁` + `# 核心产出` + `# 底线规则`）——两套 DNA 割裂。V5 把项目级 7 个 Skill 统一重写为角色设定风格。至此 **15 个 Skill 全部统一**（平铺在 `skills/` 下，`project-*` 项目级 7 + `feature-*` 功能级 5 + 无前缀通用级 3），`SKILL-STANDARD.md` 规定的骨架名副其实。
+V4 时代，项目级 Skill 还停留在 V2 的「操作手册」风格（`Role:` + `你的任务` + `交互准则`），功能级已是 V3 的「角色设定」风格（`# 你是谁` + `# 核心产出` + `# 底线规则`）——两套 DNA 割裂。V5 把项目级 7 个 Skill 统一重写为角色设定风格。至此 **15 个 Skill 全部统一**（平铺在 `skills/` 下，`project-*` 项目级 7 + `feature-*` 功能级 5 + `common-*` 通用级 3），`SKILL-STANDARD.md` 规定的骨架名副其实。
 
 ### 6. 若依高频能力速查
 
@@ -196,7 +196,7 @@ V4 的关键变化：不再"就地改文档 + 追加日志"，而是生成**独�
    产出：代码 + 测试 + 完成报告
   │
   ▼
-⑤ code-review / code-simplify          评审者 / 简化者，回看代码质量
+⑤ common-code-review / common-code-simplify          评审者 / 简化者，回看代码质量
    产出：分级评审意见 / 简化后的代码
   │
   ▼
@@ -222,7 +222,7 @@ V5 的定位，是给**全栈工程师**使用的：让这套角色化工作流*
 V4 解决的是「流程怎么跑通」（框架适配 + 变更闭环），V5 解决的是「流程怎么跑稳」。V5 的完整成果：
 
 - **三层纪律防线**：GUARDRAILS 拦「错做」、ENGINEERING-DISCIPLINE 拦「多做」、RATIONALIZATIONS 拦「少做」
-- **质量门**：code-review + code-simplify，把流程从「写对」延伸到「复查」
+- **质量门**：common-code-review + common-code-simplify，把流程从「写对」延伸到「复查」
 - **统一风格**：15 个 Skill 全部统一为角色设定风格（平铺在 skills/ 下，name 前缀区分归属），配合 `SKILL-STANDARD.md` 守住质量
 - **若依深耕**：对照真实 5.X/6.X 前后端代码补齐适配，高频能力速查 + 状态机规范 + 报表聚合规范 + 交付与回滚
 - **试跑验证**：三轮真实形态试跑（CRUD / 状态机 / 报表）发现问题就修，让规则经得起实战检验

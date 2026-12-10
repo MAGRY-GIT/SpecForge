@@ -43,9 +43,9 @@ SpecForge 的角色化 Skill 用「你是谁 → 项目上下文 → 核心产�
 
 ## 三、命名规范
 
-- Skill 目录名用**动名词/名词短语**，如 `feature-tech-design`、`bugfix-workflow`。
+- Skill 目录名用**动名词/名词短语**，如 `feature-tech-design`、`common-bugfix-workflow`。
 - 避免 `helper`、`utils`、`data`、`files` 这类模糊名。
-- 所有 Skill 平铺在 `skills/` 下，**不设二级分类目录**。归属靠 `name` 前缀区分：`project-*`（项目级）、`feature-*`（功能级）、无前缀（通用级，如 bugfix-workflow / code-review / code-simplify）。
+- 所有 Skill 平铺在 `skills/` 下，**不设二级分类目录**。归属靠 `name` 前缀区分：`project-*`（项目级）、`feature-*`（功能级）、`common-*`（通用级，如 common-bugfix-workflow / common-code-review / common-code-simplify）。
 
 ---
 
