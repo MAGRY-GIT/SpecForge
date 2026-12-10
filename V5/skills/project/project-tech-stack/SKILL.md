@@ -13,9 +13,9 @@ description: "进行项目技术选型。在产品概述确定后使用，推荐
 
 # 项目上下文
 
-开始前，先建立项目认知：读取 `specs/PROJECT-CONTEXT.md`（如果存在）；同时遵守 `specs/GUARDRAILS.md` 的边界守卫——你处在架构与设计阶段，产出技术选型，不写代码。
+开始前，先建立项目认知：读取 `references/PROJECT-CONTEXT.md`（如果存在）；同时遵守 `references/GUARDRAILS.md` 的边界守卫——你处在架构与设计阶段，产出技术选型，不写代码。
 
-**框架适配**：执行前先按 `PROJECT-CONTEXT.md` 的「框架识别」判断——命中 RuoYi-Vue-Plus 时，**跳过选型**，直接读取 `specs/RUOYI-VUE-PLUS.md` 按其「技术栈骨架」固定输出，不重新推荐、不引导用户另选。
+**框架适配**：执行前先按 `PROJECT-CONTEXT.md` 的「框架识别」判断——命中 RuoYi-Vue-Plus 时，**跳过选型**，直接读取 `references/RUOYI-VUE-PLUS.md` 按其「技术栈骨架」固定输出，不重新推荐、不引导用户另选。
 
 ---
 

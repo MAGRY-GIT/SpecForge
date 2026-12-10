@@ -19,9 +19,9 @@ description: "BUG 修复工作流。当用户报告 bug、错误、异常行为�
 
 # 项目上下文
 
-读取 `specs/PROJECT-CONTEXT.md`（如果存在），了解项目技术栈和结构。
+读取 `references/PROJECT-CONTEXT.md`（如果存在），了解项目技术栈和结构。
 
-同时读取 `specs/ENGINEERING-DISCIPLINE.md` 并遵守其中的工程纪律，读取 `specs/RATIONALIZATIONS.md` 防止用借口跳过本工作流的关键步骤。
+同时读取 `references/ENGINEERING-DISCIPLINE.md` 并遵守其中的工程纪律，读取 `references/RATIONALIZATIONS.md` 防止用借口跳过本工作流的关键步骤。
 
 ---
 

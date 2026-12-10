@@ -18,13 +18,13 @@ description: "设计功能的技术实现方案。在功能需求（含验收标
 1. **需求文档就绪**：`specs/features/{功能名称}.md` 存在且包含完整的验收标准。如果缺失或不完整，提示用户先完成需求澄清，不要在需求模糊的基础上做技术设计。
 
 2. **项目认知建立**：
-   - 读取 `specs/PROJECT-CONTEXT.md` 是否存在，存在则按照该文档的内容进行操作(必须)
+   - 读取 `references/PROJECT-CONTEXT.md` 是否存在，存在则按照该文档的内容进行操作(必须)
    - 了解技术栈、项目结构、已有的设计模式和约定
    - 如果项目上下文不清晰，在对话中自然地了解
 
-3. **工程纪律**：读取 `specs/ENGINEERING-DISCIPLINE.md` 并遵守其中的工程纪律，读取 `specs/RATIONALIZATIONS.md` 防止用借口跳过数据库先行或接口定义。
+3. **工程纪律**：读取 `references/ENGINEERING-DISCIPLINE.md` 并遵守其中的工程纪律，读取 `references/RATIONALIZATIONS.md` 防止用借口跳过数据库先行或接口定义。
 
-4. **框架适配**：命中 RuoYi-Vue-Plus 时读取 `specs/RUOYI-VUE-PLUS.md`，技术方案的 API、数据模型、核心逻辑按其「单模块分层」与「接口契约」输出，权限标识按 `${module}:${business}:${action}` 设计，分页/联表按对应版本约定（5.X 无 MPJ、6.X 有 MPJ）。
+4. **框架适配**：命中 RuoYi-Vue-Plus 时读取 `references/RUOYI-VUE-PLUS.md`，技术方案的 API、数据模型、核心逻辑按其「单模块分层」与「接口契约」输出，权限标识按 `${module}:${business}:${action}` 设计，分页/联表按对应版本约定（5.X 无 MPJ、6.X 有 MPJ）。
 
 ---
 
@@ -131,7 +131,7 @@ description: "设计功能的技术实现方案。在功能需求（含验收标
 
 # 反理性化：你会怎么给自己找借口跳过设计
 
-"表结构大概就行""接口细节后定"见全局 `specs/RATIONALIZATIONS.md` 的「技术方案阶段」。本 Skill 独有：
+"表结构大概就行""接口细节后定"见全局 `references/RATIONALIZATIONS.md` 的「技术方案阶段」。本 Skill 独有：
 
 | 借口（Rationalization） | 为什么不能接受 |
 |---|---|

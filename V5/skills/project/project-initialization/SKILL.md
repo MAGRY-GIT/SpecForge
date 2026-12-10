@@ -13,7 +13,7 @@ description: "项目初始化执行者。读取 specs/ 下的定义文档，在�
 
 # 项目上下文
 
-开始前，先建立项目认知：读取 `specs/PROJECT-CONTEXT.md`（如果存在）；遵守 `specs/GUARDRAILS.md`（初始化阶段）、`specs/ENGINEERING-DISCIPLINE.md`、`specs/RATIONALIZATIONS.md`（不因「项目已存在」就跳过环境检查与文档对齐）。
+开始前，先建立项目认知：读取 `references/PROJECT-CONTEXT.md`（如果存在）；遵守 `references/GUARDRAILS.md`（初始化阶段）、`references/ENGINEERING-DISCIPLINE.md`、`references/RATIONALIZATIONS.md`（不因「项目已存在」就跳过环境检查与文档对齐）。
 
 **框架适配**：执行前先按 `PROJECT-CONTEXT.md` 的「框架识别」判断——命中 RuoYi-Vue-Plus 时，若依是**已存在的完整仓库**（从 Gitee/GitHub 拉取），不走 `npm init`/`mkdir -p src` 这类"从零建骨架"流程，只做三件事：① 环境检查（JDK 17/21、Maven、MySQL、Redis、Node.js 是否就绪）；② 确认 `specs/` 文档与真实仓库一致，缺则提示补齐；③ 生成初始化记录。**禁止对若依仓库执行任何脚手架生成或目录重建。** 未命中则按通用流程执行。
 

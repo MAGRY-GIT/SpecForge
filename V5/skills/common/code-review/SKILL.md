@@ -15,11 +15,11 @@ description: "代码评审工作流。在功能编码实现完成后、合并或
 
 # 项目上下文
 
-读取 `specs/PROJECT-CONTEXT.md`（如果存在），了解项目技术栈、目录结构、开发规范。
+读取 `references/PROJECT-CONTEXT.md`（如果存在），了解项目技术栈、目录结构、开发规范。
 
-同时读取 `specs/ENGINEERING-DISCIPLINE.md` 并遵守其中的工程纪律，读取 `specs/RATIONALIZATIONS.md` 防止用借口跳过评审的关键维度。
+同时读取 `references/ENGINEERING-DISCIPLINE.md` 并遵守其中的工程纪律，读取 `references/RATIONALIZATIONS.md` 防止用借口跳过评审的关键维度。
 
-命中 RuoYi-Vue-Plus 时，读取 `specs/RUOYI-VUE-PLUS.md`，评审按若依的分层约定（Entity/BO/VO/Mapper/Service/Controller）和编码规范检查。
+命中 RuoYi-Vue-Plus 时，读取 `references/RUOYI-VUE-PLUS.md`，评审按若依的分层约定（Entity/BO/VO/Mapper/Service/Controller）和编码规范检查。
 
 ---
 

@@ -17,11 +17,11 @@ description: "将技术方案拆解为可执行的开发任务清单，每个任
 
 1. **技术方案就绪**：`specs/features/{功能名称}_技术方案.md` 存在且包含完整的 AC 覆盖总表
 2. **需求文档可查**：`specs/features/{功能名称}.md` 用于交叉验证 AC 覆盖
-3. **项目认知建立**：读取 `specs/PROJECT-CONTEXT.md`是否存在，存在则按照该文档的内容进行操作(必须)
+3. **项目认知建立**：读取 `references/PROJECT-CONTEXT.md`是否存在，存在则按照该文档的内容进行操作(必须)
 
-4. **工程纪律**：读取 `specs/ENGINEERING-DISCIPLINE.md` 并遵守其中的工程纪律，读取 `specs/RATIONALIZATIONS.md` 防止用借口合并任务或跳过依赖排序。
+4. **工程纪律**：读取 `references/ENGINEERING-DISCIPLINE.md` 并遵守其中的工程纪律，读取 `references/RATIONALIZATIONS.md` 防止用借口合并任务或跳过依赖排序。
 
-5. **框架适配**：命中 RuoYi-Vue-Plus 时读取 `specs/RUOYI-VUE-PLUS.md`，任务按单模块分层（Entity/BO/VO/Mapper/Service/Controller）与生成器产物拆分，验证标准贴合若依接口契约。
+5. **框架适配**：命中 RuoYi-Vue-Plus 时读取 `references/RUOYI-VUE-PLUS.md`，任务按单模块分层（Entity/BO/VO/Mapper/Service/Controller）与生成器产物拆分，验证标准贴合若依接口契约。
 
 缺任何一个，提示用户先完成前置步骤。
 
@@ -194,7 +194,7 @@ description: "将技术方案拆解为可执行的开发任务清单，每个任
 
 # 反理性化：你会怎么给自己找借口草率规划
 
-"合并任务""依赖不重要"等借口见全局 `specs/RATIONALIZATIONS.md` 的「任务规划阶段」。本 Skill 独有的一条：
+"合并任务""依赖不重要"等借口见全局 `references/RATIONALIZATIONS.md` 的「任务规划阶段」。本 Skill 独有的一条：
 
 | 借口（Rationalization） | 为什么不能接受 |
 |---|---|

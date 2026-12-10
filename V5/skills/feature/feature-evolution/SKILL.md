@@ -46,11 +46,11 @@ description: "功能变更管理。当用户对一个已有规划（或已开发
 
 如果技术方案或任务规划还没生成（开发进行中的早期阶段），只更新已有的文档，不要求文档全部齐全才能工作。
 
-同时搜索相关代码文件，了解当前实现状态（如果已有代码的话）。读取 `specs/PROJECT-CONTEXT.md`（如果存在）。
+同时搜索相关代码文件，了解当前实现状态（如果已有代码的话）。读取 `references/PROJECT-CONTEXT.md`（如果存在）。
 
 **确定编号**：检查 `specs/features/` 下已有的变更档案文件，确定新的 CR 编号（从 CR-001 递增）和任务起始编号（从原任务规划最后一个编号之后继续；如果任务规划还不存在，在生成任务计划时说明需要先完成任务规划）。
 
-同时读取 `specs/ENGINEERING-DISCIPLINE.md` 并遵守其中的工程纪律，读取 `specs/RATIONALIZATIONS.md` 防止用借口跳过影响分析或归档等关键步骤。
+同时读取 `references/ENGINEERING-DISCIPLINE.md` 并遵守其中的工程纪律，读取 `references/RATIONALIZATIONS.md` 防止用借口跳过影响分析或归档等关键步骤。
 
 ---
 

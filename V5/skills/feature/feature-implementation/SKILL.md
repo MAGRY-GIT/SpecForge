@@ -30,11 +30,11 @@ description: "功能编码实现执行器（TDD 驱动）。读取任务规划�
 - 技术方案中的 API 定义、数据库设计、核心逻辑——这是实现的依据
 - 任务清单中当前阶段的任务列表、验证标准、依赖关系——这是执行的依据
 
-同时读取 `specs/PROJECT-CONTEXT.md` 是否存在，存在则按照该文档的内容进行操作(必须)
+同时读取 `references/PROJECT-CONTEXT.md` 是否存在，存在则按照该文档的内容进行操作(必须)
 
-同时读取 `specs/ENGINEERING-DISCIPLINE.md` 并遵守其中的工程纪律，读取 `specs/RATIONALIZATIONS.md` 防止用借口跳过 TDD 或验收。
+同时读取 `references/ENGINEERING-DISCIPLINE.md` 并遵守其中的工程纪律，读取 `references/RATIONALIZATIONS.md` 防止用借口跳过 TDD 或验收。
 
-命中 RuoYi-Vue-Plus 时，同时读取 `specs/RUOYI-VUE-PLUS.md`，编码按其对应版本（5.X/6.X）约定执行。
+命中 RuoYi-Vue-Plus 时，同时读取 `references/RUOYI-VUE-PLUS.md`，编码按其对应版本（5.X/6.X）约定执行。
 
 ---
 
@@ -138,7 +138,7 @@ TDD 循环通过后，根据任务性质判断需要什么验收方式：
 2. 对照 AC 检查这个阶段覆盖了哪些验收标准
 3. 在任务规划文档中把已完成的任务标记为 `[x]`，确认所有 Task 状态已更新
 4. 如果实现过程中发现代码行为与文档描述不一致，同步更新文档
-5. 对照 `specs/ENGINEERING-DISCIPLINE.md` 第 4 节"完成前自检"的三个问题，逐条确认通过
+5. 对照 `references/ENGINEERING-DISCIPLINE.md` 第 4 节"完成前自检"的三个问题，逐条确认通过
 6. 读取 `assets/stage-completion-report-template.md`，生成阶段完成报告，保存到 `docs/开发记录/{功能名}_阶段{N}_完成报告.md`
 7. 阶段完成后，提示用户：代码已交付，如需在合并/上线前做一次评审，可用 `code-review`；如果觉得刚写的代码太啰嗦想精简，可用 `code-simplify`。只提示一次，不替用户决定是否要做。
 8. **全部阶段完成后的收尾**：当这个功能的所有阶段（切片）都完成时，做一次轻量收尾——在需求文档 `specs/features/{功能名}.md` 的「附录：变更记录」追加一行「功能开发完成」，确认需求/技术方案/任务规划三份文档与最终代码一致。注意：这是「标记功能状态」的收尾，不是 feature-evolution 的变更归档，两者不混淆。
@@ -159,7 +159,7 @@ TDD 循环通过后，根据任务性质判断需要什么验收方式：
 
 # 反理性化：你会怎么给自己找借口跳过 TDD
 
-执行过程中，你（或一个偷懒的模型）会冒出下面这些「合理化借口」。"逻辑太简单不用写测试""先写完后面补"等常见借口见全局 `specs/RATIONALIZATIONS.md` 的「编码实现阶段」，此处不重复。本 Skill 独有的几条：
+执行过程中，你（或一个偷懒的模型）会冒出下面这些「合理化借口」。"逻辑太简单不用写测试""先写完后面补"等常见借口见全局 `references/RATIONALIZATIONS.md` 的「编码实现阶段」，此处不重复。本 Skill 独有的几条：
 
 | 借口（Rationalization） | 为什么不能接受 |
 |---|---|

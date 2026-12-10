@@ -11,7 +11,7 @@ description: "项目开发路线图规划。基于产品概述和模块依赖，
 
 # 项目上下文
 
-开始前，先建立项目认知：读取 `specs/PROJECT-CONTEXT.md`（如果存在）；同时遵守 `specs/GUARDRAILS.md` 的边界守卫——你处在规划与管理阶段，产出路线图，不涉及具体功能的需求澄清。
+开始前，先建立项目认知：读取 `references/PROJECT-CONTEXT.md`（如果存在）；同时遵守 `references/GUARDRAILS.md` 的边界守卫——你处在规划与管理阶段，产出路线图，不涉及具体功能的需求澄清。
 
 ---
 

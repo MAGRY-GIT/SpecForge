@@ -13,7 +13,7 @@ description: "将需求转化为标准化的产品概述文档。在需求澄清
 
 # 项目上下文
 
-开始前，先建立项目认知：读取 `specs/PROJECT-CONTEXT.md`（如果存在）；同时遵守 `specs/GUARDRAILS.md` 的边界守卫——你处在需求与分析阶段，产出的是产品文档，不碰技术实现。
+开始前，先建立项目认知：读取 `references/PROJECT-CONTEXT.md`（如果存在）；同时遵守 `references/GUARDRAILS.md` 的边界守卫——你处在需求与分析阶段，产出的是产品文档，不碰技术实现。
 
 **框架适配**：执行前先按 `PROJECT-CONTEXT.md` 的「框架识别」判断——命中 RuoYi-Vue-Plus 时，核心板块按其「模块结构」映射到 `ruoyi-modules` 下的业务模块（系统管理默认归属 `ruoyi-system`）；未命中则按通用流程划分板块。
 

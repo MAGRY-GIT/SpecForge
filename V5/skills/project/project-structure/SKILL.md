@@ -13,9 +13,9 @@ description: "定义项目目录结构。在技术栈确定后使用，基于技
 
 # 项目上下文
 
-开始前，先建立项目认知：读取 `specs/PROJECT-CONTEXT.md`（如果存在）；同时遵守 `specs/GUARDRAILS.md` 的边界守卫——你处在架构与设计阶段，产出目录结构，不写代码。
+开始前，先建立项目认知：读取 `references/PROJECT-CONTEXT.md`（如果存在）；同时遵守 `references/GUARDRAILS.md` 的边界守卫——你处在架构与设计阶段，产出目录结构，不写代码。
 
-**框架适配**：执行前先按 `PROJECT-CONTEXT.md` 的「框架识别」判断——命中 RuoYi-Vue-Plus 时，读取 `specs/RUOYI-VUE-PLUS.md` 按其「模块结构」与「单模块分层」输出目录（业务模块映射到 `ruoyi-modules` 下），不套用通用前端/后端示例；未命中则按通用流程设计。
+**框架适配**：执行前先按 `PROJECT-CONTEXT.md` 的「框架识别」判断——命中 RuoYi-Vue-Plus 时，读取 `references/RUOYI-VUE-PLUS.md` 按其「模块结构」与「单模块分层」输出目录（业务模块映射到 `ruoyi-modules` 下），不套用通用前端/后端示例；未命中则按通用流程设计。
 
 ---
 

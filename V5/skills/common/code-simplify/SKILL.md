@@ -15,11 +15,11 @@ description: "代码简化工作流。当代码能跑但明显啰嗦、重复、
 
 # 项目上下文
 
-读取 `specs/PROJECT-CONTEXT.md`（如果存在），了解项目技术栈和已有约定。
+读取 `references/PROJECT-CONTEXT.md`（如果存在），了解项目技术栈和已有约定。
 
-同时读取 `specs/ENGINEERING-DISCIPLINE.md` 并遵守其中的工程纪律（尤其「简单优先」和「外科手术式修改」），读取 `specs/RATIONALIZATIONS.md` 防止用借口跳过「先确认行为不变」这个关键前提。
+同时读取 `references/ENGINEERING-DISCIPLINE.md` 并遵守其中的工程纪律（尤其「简单优先」和「外科手术式修改」），读取 `references/RATIONALIZATIONS.md` 防止用借口跳过「先确认行为不变」这个关键前提。
 
-命中 RuoYi-Vue-Plus 时，读取 `specs/RUOYI-VUE-PLUS.md`，简化时优先复用若依已有的工具类（MapstructUtils、StringUtils、StreamUtils 等），不另造轮子。
+命中 RuoYi-Vue-Plus 时，读取 `references/RUOYI-VUE-PLUS.md`，简化时优先复用若依已有的工具类（MapstructUtils、StringUtils、StreamUtils 等），不另造轮子。
 
 ---
 

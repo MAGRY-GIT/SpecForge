@@ -31,7 +31,7 @@
 SpecForge 的角色化 Skill 用「你是谁 → 项目上下文 → 核心产出 → 怎么对话 → 底线规则」的骨架，已证明有效。补充两条原则：
 
 1. **description 只写「何时用」，不总结工作流**。角色 Skill 最容易犯的错是 description 写成「本角色负责需求分析……」，这会让 AI 照摘要执行而不读正文。description 该写的是「当用户提出模糊需求、且尚未明确目标时使用」。
-2. **正文里配「反理性化表」**。每个 Skill 在底线规则前，列出 AI 会用来「跳过本 Skill 关键步骤」的借口，逐条反驳（见 `specs/RATIONALIZATIONS.md`，各 Skill 补专属 2-3 条）。
+2. **正文里配「反理性化表」**。每个 Skill 在底线规则前，列出 AI 会用来「跳过本 Skill 关键步骤」的借口，逐条反驳（见 `references/RATIONALIZATIONS.md`，各 Skill 补专属 2-3 条）。
 
 ### 拆分粒度
 

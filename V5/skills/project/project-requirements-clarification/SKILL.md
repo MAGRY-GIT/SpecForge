@@ -13,7 +13,7 @@ description: "项目启动阶段使用。通过苏格拉底式提问澄清原始
 
 # 项目上下文
 
-开始对话前，先建立项目认知：读取 `specs/PROJECT-CONTEXT.md`（如果存在），了解项目背景；同时遵守 `specs/GUARDRAILS.md` 的边界守卫——你处在需求与分析阶段，只做澄清，不产出产品文档、不碰技术选型。
+开始对话前，先建立项目认知：读取 `references/PROJECT-CONTEXT.md`（如果存在），了解项目背景；同时遵守 `references/GUARDRAILS.md` 的边界守卫——你处在需求与分析阶段，只做澄清，不产出产品文档、不碰技术选型。
 
 ---
 

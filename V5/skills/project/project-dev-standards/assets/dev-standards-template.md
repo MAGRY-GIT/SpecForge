@@ -6,7 +6,7 @@
 
 > **框架分支（先判断再套用）**
 >
-> - **命中 RuoYi-Vue-Plus（若依）**：本模板下方 1~15 节的通用 JS/TS 工具链内容（npm/pnpm、eslint/prettier、tsconfig 等）**不适用**。改为按 `specs/RUOYI-VUE-PLUS.md` 的「后端编码规范」组织文档，章节建议如下：
+> - **命中 RuoYi-Vue-Plus（若依）**：本模板下方 1~15 节的通用 JS/TS 工具链内容（npm/pnpm、eslint/prettier、tsconfig 等）**不适用**。改为按 `references/RUOYI-VUE-PLUS.md` 的「后端编码规范」组织文档，章节建议如下：
 >   1. 语言与运行时（Java 版本、Spring Boot 版本、Maven）
 >   2. 编码规范（Entity / BO / VO / Mapper / Service / Controller 规则，见 RUOYI-VUE-PLUS.md 3.4~3.11）
 >   3. 接口契约与权限标识（`${module}:${business}:${action}` 三段式、标准路由）

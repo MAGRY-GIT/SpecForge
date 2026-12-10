@@ -2,7 +2,7 @@
 
 > **框架分支（先判断再套用）**
 >
-> - **命中 RuoYi-Vue-Plus（若依）**：第 3 节「数据库设计」和第 4 节「API 设计」不套用下方通用 MySQL/RESTful 示例，改为按 `specs/RUOYI-VUE-PLUS.md` 的约定组织：
+> - **命中 RuoYi-Vue-Plus（若依）**：第 3 节「数据库设计」和第 4 节「API 设计」不套用下方通用 MySQL/RESTful 示例，改为按 `references/RUOYI-VUE-PLUS.md` 的约定组织：
 >   - **数据库**：**建表型**功能单元按 F-01/F-02 分组设计表，字段遵循若依约定——雪花 ID（`@TableId`）、逻辑删除 `del_flag`、审计字段（`create_by`/`create_time`/`update_by`/`update_time`，继承 `BaseEntity`）、下划线命名。表结构详细到能直接驱动代码生成器。**无表型**功能单元（导出/报表/纯查询）不建表，跳过本节，直接写「API 设计」。
 >   - **API**：返回 `R<T>` / `R<Void>`（列表返回分页对象），权限用 `@SaCheckPermission("${module}:${business}:${action}")` 三段式，路由遵循标准约定（`GET /list`、`POST /export`、`GET /{id}`、`POST`、`PUT`、`DELETE /{ids}`），分页/联表按 5.X / 6.X 版本差异（无 MPJ / 有 MPJ）。
 > - **未命中已知框架**：按下方通用结构填写。
