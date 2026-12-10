@@ -42,7 +42,7 @@ SpecForge 此前流程走到「编码实现」就结束了，缺了「代码写�
 
 ### 5. 统一 15 个 Skill 为「角色设定」风格
 
-V4 时代，项目级 Skill 还停留在 V2 的「操作手册」风格（`Role:` + `你的任务` + `交互准则`），功能级已是 V3 的「角色设定」风格（`# 你是谁` + `# 核心产出` + `# 底线规则`）——两套 DNA 割裂。V5 把项目级 7 个 Skill 统一重写为角色设定风格，并把通用级 Skill（bugfix / code-review / code-simplify）归入 `common/` 目录。至此 **15 个 Skill 全部统一**（`project/` 项目级 7 + `feature/` 功能级 5 + `common/` 通用级 3），`SKILL-STANDARD.md` 规定的骨架名副其实。
+V4 时代，项目级 Skill 还停留在 V2 的「操作手册」风格（`Role:` + `你的任务` + `交互准则`），功能级已是 V3 的「角色设定」风格（`# 你是谁` + `# 核心产出` + `# 底线规则`）——两套 DNA 割裂。V5 把项目级 7 个 Skill 统一重写为角色设定风格。至此 **15 个 Skill 全部统一**（平铺在 `skills/` 下，`project-*` 项目级 7 + `feature-*` 功能级 5 + 无前缀通用级 3），`SKILL-STANDARD.md` 规定的骨架名副其实。
 
 ### 6. 若依高频能力速查
 
@@ -223,7 +223,7 @@ V4 解决的是「流程怎么跑通」（框架适配 + 变更闭环），V5 �
 
 - **三层纪律防线**：GUARDRAILS 拦「错做」、ENGINEERING-DISCIPLINE 拦「多做」、RATIONALIZATIONS 拦「少做」
 - **质量门**：code-review + code-simplify，把流程从「写对」延伸到「复查」
-- **统一风格**：15 个 Skill 全部统一为角色设定风格（project/feature/common 三层），配合 `SKILL-STANDARD.md` 守住质量
+- **统一风格**：15 个 Skill 全部统一为角色设定风格（平铺在 skills/ 下，name 前缀区分归属），配合 `SKILL-STANDARD.md` 守住质量
 - **若依深耕**：对照真实 5.X/6.X 前后端代码补齐适配，高频能力速查 + 状态机规范 + 报表聚合规范 + 交付与回滚
 - **试跑验证**：三轮真实形态试跑（CRUD / 状态机 / 报表）发现问题就修，让规则经得起实战检验
 
